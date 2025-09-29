@@ -383,6 +383,9 @@ export
 
 	# 1- SumStats Analytics for ATTACK::Lateral_Movement_and_Execution
 
+	## BZAR uses SumStats to detect co-occurrence of lateral movement and file
+	## execution. This interval controls how closely in time the two need to
+	## co-occur.
 	option bzar1_epoch = 10min;
 	option bzar1_limit = 1001.0; # SMB_WRITE == 1; RPC_EXEC == 1000;
 
@@ -390,14 +393,28 @@ export
 	#    Use threshold vector for greater fidelity and to assist in tuning
 	#    the threshold for each unique environment.
 
+	## BZAR uses SumStats to track multiple lateral movement events and trigger
+	## notices when exceeding thresholds. This interval controls how closely in
+	## time the events need to occur.
 	option bzar2_epoch = 5min;
+
+	## A comma-separated list of unsigned integers that define the thresholds
+	## of lateral movement events per observation interval at which to trigger
+	## notices. These must be sorted in increasing order.
 	option bzar2_limit = vector(5.0, 10.0, 15.0, 20.0, 30.0, 40.0, 50.0, 100.0);
 
 	# 3- SumStats Analytics for ATTACK::Discovery
 	#    Use threshold vector for greater fidelity and to assist in tuning
 	#    the threshold for each unique environment.
 
+	## BZAR uses SumStats to track multiple infrastructure discovery events and
+	## trigger notices when exceeding thresholds. This interval, in seconds,
+	## controls how closely in time the events need to occur.
 	option bzar3_epoch = 5min;
+
+	## A comma-separated list of unsigned integers that define the thresholds
+	## of discovery events per observation interval at which to trigger
+	## notices. These must be sorted in increasing order.
 	option bzar3_limit = vector(5.0, 10.0, 15.0, 20.0, 30.0, 40.0, 50.0, 100.0);
 }
 #end export
