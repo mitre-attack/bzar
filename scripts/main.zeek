@@ -32,15 +32,38 @@ export
 
 	redef enum Notice::Type +=
 	{
+		## DCE-RPC Credential Access was observed.
 		ATTACK::Credential_Access,
+
+		## DCE-RPC Defense Evasion was observed.
 		ATTACK::Defense_Evasion,
+
+		## Detected T1077 Admin File Share activity - multiple instances of
+		## DCE-RPC Discovery indicators are observed originating from the
+		## same host within a specified period of time.
 		ATTACK::Discovery,
+
+		## DCE-RPC Remote Execution was observed.
 		ATTACK::Execution,
+
+		## DEC-RPC calls associated with system shutdown/reboot observed.
 		ATTACK::Impact,
+
+		## SMB::FILE_WRITE to admin file share.
 		ATTACK::Lateral_Movement,
+
+		## Detected T1077 Admin File Share activity - at least one RPC_EXEC and
+		## one SMB_WRITE was observed.
 		ATTACK::Lateral_Movement_and_Execution,
+
+		## Saved a copy of the file written to SMB admin file share.
 		ATTACK::Lateral_Movement_Extracted_File,
+
+		## Detected T1077 Admin File Share activity - multiple SMB Lateral
+		## Movement indicators are observed originating from the same host.
 		ATTACK::Lateral_Movement_Multiple_Attempts,
+
+		## DCE-RPC Persistence was observed.
 		ATTACK::Persistence,
 	};
 
