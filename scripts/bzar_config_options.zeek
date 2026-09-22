@@ -139,10 +139,10 @@ export
 	# BZAR Whitelist - Ignore ATT&CK Indicators Involving these Endpoints
 	#
 	# Description:
-	#	Whitelists can be specified by IP address, IP subnet, or host
-	#	name for each ATT&CK indicator.  Furthermore, the whitelists can
-	#	be specified by originating address, subnet, or hostname; and by
-	#	responding address, subnet, or hostname.
+	#	Whitelists can be specified by IP address or IP subnet for
+	#	each ATT&CK indicator.  Furthermore, the whitelists can be
+	#	specified by originating address or subnet, and by responding
+	#	address or subnet.
 	#
 	# xxxx_whitelist_orig_addrs : set[addr]
 	#	Add originating IP addresses to ignore for an ATT&CK indicator.
@@ -164,22 +164,13 @@ export
 	#	The value of 'c$id$resp_h' is checked against this list before 
 	#	writing to Notice Log and/or SumStats Observation.
 	#
-	# xxxx_whitelist_orig_names : set[string]
-	#	Add originating IP addresses to ignore for an ATT&CK indicator.
-	#	CAUTION: A DNS reverse-lookup of the value of 'c$id$orig_h' is
-	#	performed and the result is checked against this list before
-	#	writing to Notice Log and/or SumStats Observation.  The DNS
-	#	reverse-lookup could adversely affect system performance.
+	# NOTE: hostname-based whitelisting (xxxx_whitelist_orig_names /
+	#	xxxx_whitelist_resp_names) has been removed. The reverse-DNS
+	#	lookup it relied on ran inside a 'when' block in a synchronous
+	#	function, so the lookup's result was never actually available
+	#	to the caller; the whitelist check always fell through as if
+	#	no name had matched. See whitelist_test() in main.zeek.
 	#
-	# xxxx_whitelist_resp_names : set[string]
-	#	Add responding IP addresses to ignore for an ATT&CK indicator.
-	#	CAUTION: A DNS reverse-lookup of the value of 'c$id$resp_h' is
-	#	performed and the result is checked against this list before
-	#	writing to Notice Log and/or SumStats Observation.  The DNS
-	#	reverse-lookup could adversely affect system performance.
-	#
-
-	option whitelist_dns_timeout = 1sec;
 
 	# ATTACK::Credential_Access
 
@@ -188,193 +179,141 @@ export
 	option t1003_006_whitelist_resp_addrs   : set[addr] = {};
 	option t1003_006_whitelist_orig_subnets : set[subnet] = {};
 	option t1003_006_whitelist_resp_subnets : set[subnet] = {};
-	option t1003_006_whitelist_orig_names   : set[string] = {};
-	option t1003_006_whitelist_resp_names   : set[string] = {};
 
 	# ATTACK::Defense_Evasion
 	option t1070_001_whitelist_orig_addrs   : set[addr] = {};
 	option t1070_001_whitelist_resp_addrs   : set[addr] = {};
 	option t1070_001_whitelist_orig_subnets : set[subnet] = {};
 	option t1070_001_whitelist_resp_subnets : set[subnet] = {};
-	option t1070_001_whitelist_orig_names   : set[string] = {};
-	option t1070_001_whitelist_resp_names   : set[string] = {};
 
 	# ATTACK::Execution
 	option t1569_002_whitelist_orig_addrs   : set[addr] = {};
 	option t1569_002_whitelist_resp_addrs   : set[addr] = {};
 	option t1569_002_whitelist_orig_subnets : set[subnet] = {};
 	option t1569_002_whitelist_resp_subnets : set[subnet] = {};
-	option t1569_002_whitelist_orig_names   : set[string] = {};
-	option t1569_002_whitelist_resp_names   : set[string] = {};
 
 	option t1047_whitelist_orig_addrs   : set[addr] = {};
 	option t1047_whitelist_resp_addrs   : set[addr] = {};
 	option t1047_whitelist_orig_subnets : set[subnet] = {};
 	option t1047_whitelist_resp_subnets : set[subnet] = {};
-	option t1047_whitelist_orig_names   : set[string] = {};
-	option t1047_whitelist_resp_names   : set[string] = {};
 
 	option t1053_002_whitelist_orig_addrs   : set[addr] = {};
 	option t1053_002_whitelist_resp_addrs   : set[addr] = {};
 	option t1053_002_whitelist_orig_subnets : set[subnet] = {};
 	option t1053_002_whitelist_resp_subnets : set[subnet] = {};
-	option t1053_002_whitelist_orig_names   : set[string] = {};
-	option t1053_002_whitelist_resp_names   : set[string] = {};
 
 	option t1053_005_whitelist_orig_addrs   : set[addr] = {};
 	option t1053_005_whitelist_resp_addrs   : set[addr] = {};
 	option t1053_005_whitelist_orig_subnets : set[subnet] = {};
 	option t1053_005_whitelist_resp_subnets : set[subnet] = {};
-	option t1053_005_whitelist_orig_names   : set[string] = {};
-	option t1053_005_whitelist_resp_names   : set[string] = {};
 
 	# ATTCK::Impact
 	option t1529_whitelist_orig_addrs   : set[addr] = {};
 	option t1529_whitelist_resp_addrs   : set[addr] = {};
 	option t1529_whitelist_orig_subnets : set[subnet] = {};
 	option t1529_whitelist_resp_subnets : set[subnet] = {};
-	option t1529_whitelist_orig_names   : set[string] = {};
-	option t1529_whitelist_resp_names   : set[string] = {};
 
 	# ATTACK::Lateral_Movement
 	option t1021_002_t1570_whitelist_orig_addrs   : set[addr] = {};
 	option t1021_002_t1570_whitelist_resp_addrs   : set[addr] = {};
 	option t1021_002_t1570_whitelist_orig_subnets : set[subnet] = {};
 	option t1021_002_t1570_whitelist_resp_subnets : set[subnet] = {};
-	option t1021_002_t1570_whitelist_orig_names   : set[string] = {};
-	option t1021_002_t1570_whitelist_resp_names   : set[string] = {};
 
 	option t1021_002_whitelist_orig_addrs   : set[addr] = {};
 	option t1021_002_whitelist_resp_addrs   : set[addr] = {};
 	option t1021_002_whitelist_orig_subnets : set[subnet] = {};
 	option t1021_002_whitelist_resp_subnets : set[subnet] = {};
-	option t1021_002_whitelist_orig_names   : set[string] = {};
-	option t1021_002_whitelist_resp_names   : set[string] = {};
 
 	option t1570_whitelist_orig_addrs   : set[addr] = {};
 	option t1570_whitelist_resp_addrs   : set[addr] = {};
 	option t1570_whitelist_orig_subnets : set[subnet] = {};
 	option t1570_whitelist_resp_subnets : set[subnet] = {};
-	option t1570_whitelist_orig_names   : set[string] = {};
-	option t1570_whitelist_resp_names   : set[string] = {};
 
 	# ATTACK::Lateral_Movement_Multiple_Attempts
 	option t1021_002_multiple_attempts_whitelist_orig_addrs   : set[addr] = {};
 	option t1021_002_multiple_attempts_whitelist_resp_addrs   : set[addr] = {};
 	option t1021_002_multiple_attempts_whitelist_orig_subnets : set[subnet] = {};
 	option t1021_002_multiple_attempts_whitelist_resp_subnets : set[subnet] = {};
-	option t1021_002_multiple_attempts_whitelist_orig_names   : set[string] = {};
-	option t1021_002_multiple_attempts_whitelist_resp_names   : set[string] = {};
 
 	# ATTACK::Lateral_Movement_and_Execution
 	option attack_lm_ex_whitelist_orig_addrs   : set[addr] = {};
 	option attack_lm_ex_whitelist_resp_addrs   : set[addr] = {};
 	option attack_lm_ex_whitelist_orig_subnets : set[subnet] = {};
 	option attack_lm_ex_whitelist_resp_subnets : set[subnet] = {};
-	option attack_lm_ex_whitelist_orig_names   : set[string] = {};
-	option attack_lm_ex_whitelist_resp_names   : set[string] = {};
 
 	# ATTACK::Lateral_Movement_Extracted_File
 	option attack_lm_extracted_file_whitelist_orig_addrs   : set[addr] = {};
 	option attack_lm_extracted_file_whitelist_resp_addrs   : set[addr] = {};
 	option attack_lm_extracted_file_whitelist_orig_subnets : set[subnet] = {};
 	option attack_lm_extracted_file_whitelist_resp_subnets : set[subnet] = {};
-	option attack_lm_extracted_file_whitelist_orig_names   : set[string] = {};
-	option attack_lm_extracted_file_whitelist_resp_names   : set[string] = {};
 
 	# ATTACK::Persistence
 	option t1547_004_whitelist_orig_addrs   : set[addr] = {};
 	option t1547_004_whitelist_resp_addrs   : set[addr] = {};
 	option t1547_004_whitelist_orig_subnets : set[subnet] = {};
 	option t1547_004_whitelist_resp_subnets : set[subnet] = {};
-	option t1547_004_whitelist_orig_names   : set[string] = {};
-	option t1547_004_whitelist_resp_names   : set[string] = {};
 
 	option t1547_010_whitelist_orig_addrs   : set[addr] = {};
 	option t1547_010_whitelist_resp_addrs   : set[addr] = {};
 	option t1547_010_whitelist_orig_subnets : set[subnet] = {};
 	option t1547_010_whitelist_resp_subnets : set[subnet] = {};
-	option t1547_010_whitelist_orig_names   : set[string] = {};
-	option t1547_010_whitelist_resp_names   : set[string] = {};
 
 	# ATTACK::Discovery
 	option attack_discovery_whitelist_orig_addrs   : set[addr] = {};
 	option attack_discovery_whitelist_resp_addrs   : set[addr] = {};
 	option attack_discovery_whitelist_orig_subnets : set[subnet] = {};
 	option attack_discovery_whitelist_resp_subnets : set[subnet] = {};
-	option attack_discovery_whitelist_orig_names   : set[string] = {};
-	option attack_discovery_whitelist_resp_names   : set[string] = {};
 
 	# If needed, use whitelists for the individual Discovery indicators
 	option t1016_whitelist_orig_addrs   : set[addr] = {};
 	option t1016_whitelist_resp_addrs   : set[addr] = {};
 	option t1016_whitelist_orig_subnets : set[subnet] = {};
 	option t1016_whitelist_resp_subnets : set[subnet] = {};
-	option t1016_whitelist_orig_names   : set[string] = {};
-	option t1016_whitelist_resp_names   : set[string] = {};
 
 	option t1018_whitelist_orig_addrs   : set[addr] = {};
 	option t1018_whitelist_resp_addrs   : set[addr] = {};
 	option t1018_whitelist_orig_subnets : set[subnet] = {};
 	option t1018_whitelist_resp_subnets : set[subnet] = {};
-	option t1018_whitelist_orig_names   : set[string] = {};
-	option t1018_whitelist_resp_names   : set[string] = {};
 
 	option t1033_whitelist_orig_addrs   : set[addr] = {};
 	option t1033_whitelist_resp_addrs   : set[addr] = {};
 	option t1033_whitelist_orig_subnets : set[subnet] = {};
 	option t1033_whitelist_resp_subnets : set[subnet] = {};
-	option t1033_whitelist_orig_names   : set[string] = {};
-	option t1033_whitelist_resp_names   : set[string] = {};
 
 	option t1049_whitelist_orig_addrs   : set[addr] = {};
 	option t1049_whitelist_resp_addrs   : set[addr] = {};
 	option t1049_whitelist_orig_subnets : set[subnet] = {};
 	option t1049_whitelist_resp_subnets : set[subnet] = {};
-	option t1049_whitelist_orig_names   : set[string] = {};
-	option t1049_whitelist_resp_names   : set[string] = {};
 
 	option t1069_whitelist_orig_addrs   : set[addr] = {};
 	option t1069_whitelist_resp_addrs   : set[addr] = {};
 	option t1069_whitelist_orig_subnets : set[subnet] = {};
 	option t1069_whitelist_resp_subnets : set[subnet] = {};
-	option t1069_whitelist_orig_names   : set[string] = {};
-	option t1069_whitelist_resp_names   : set[string] = {};
 
 	option t1082_whitelist_orig_addrs   : set[addr] = {};
 	option t1082_whitelist_resp_addrs   : set[addr] = {};
 	option t1082_whitelist_orig_subnets : set[subnet] = {};
 	option t1082_whitelist_resp_subnets : set[subnet] = {};
-	option t1082_whitelist_orig_names   : set[string] = {};
-	option t1082_whitelist_resp_names   : set[string] = {};
 
 	option t1083_whitelist_orig_addrs   : set[addr] = {};
 	option t1083_whitelist_resp_addrs   : set[addr] = {};
 	option t1083_whitelist_orig_subnets : set[subnet] = {};
 	option t1083_whitelist_resp_subnets : set[subnet] = {};
-	option t1083_whitelist_orig_names   : set[string] = {};
-	option t1083_whitelist_resp_names   : set[string] = {};
 
 	option t1087_whitelist_orig_addrs   : set[addr] = {};
 	option t1087_whitelist_resp_addrs   : set[addr] = {};
 	option t1087_whitelist_orig_subnets : set[subnet] = {};
 	option t1087_whitelist_resp_subnets : set[subnet] = {};
-	option t1087_whitelist_orig_names   : set[string] = {};
-	option t1087_whitelist_resp_names   : set[string] = {};
 
 	option t1124_whitelist_orig_addrs   : set[addr] = {};
 	option t1124_whitelist_resp_addrs   : set[addr] = {};
 	option t1124_whitelist_orig_subnets : set[subnet] = {};
 	option t1124_whitelist_resp_subnets : set[subnet] = {};
-	option t1124_whitelist_orig_names   : set[string] = {};
-	option t1124_whitelist_resp_names   : set[string] = {};
 
 	option t1135_whitelist_orig_addrs   : set[addr] = {};
 	option t1135_whitelist_resp_addrs   : set[addr] = {};
 	option t1135_whitelist_orig_subnets : set[subnet] = {};
 	option t1135_whitelist_resp_subnets : set[subnet] = {};
-	option t1135_whitelist_orig_names   : set[string] = {};
-	option t1135_whitelist_resp_names   : set[string] = {};
 
 
 	#

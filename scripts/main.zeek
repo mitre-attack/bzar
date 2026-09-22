@@ -81,10 +81,6 @@ export
 		# Specify IP Subnets to ignore
 		orig_subnets : set[subnet] &optional;
 		resp_subnets : set[subnet] &optional;
-
-		# Specify Host Names to ignore
-		orig_names : set[string] &optional;
-		resp_names : set[string] &optional;
 	} &redef;
 }
 #end export
@@ -117,34 +113,6 @@ function whitelist_test( orig_h : addr, resp_h : addr, w : BZAR::EndpointWhiteli
 	else if ( w?$resp_subnets && (resp_h in w$resp_subnets) )
 	{
 		match = T;
-	}
-	else if ( w?$orig_names )
-	{
-@if ( Version::number >= 50000 )
-		when [w, orig_h, match] ( (local n1 = lookup_addr(orig_h)) && (n1 in w$orig_names) ) {
-@else
-		when ( (local n1 = lookup_addr(orig_h)) && (n1 in w$orig_names) ) {
-@endif
-			match = T;
-		}
-		timeout BZAR::whitelist_dns_timeout
-		{
-			match = F;
-		}
-	}
-	else if ( w?$resp_names )
-	{
-@if ( Version::number >= 50000 )
-		when [w, resp_h, match] ( (local n2 = lookup_addr(resp_h)) && (n2 in w$resp_names) ) {
-@else
-		when ( (local n2 = lookup_addr(resp_h)) && (n2 in w$resp_names) ) {
-@endif
-			match = T;
-		}
-		timeout BZAR::whitelist_dns_timeout
-		{
-			match = F;
-		}
 	}
 
 	return match;
