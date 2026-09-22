@@ -96,17 +96,10 @@ export
 
 function whitelist_test_orig_name( orig_h : addr, w : BZAR::EndpointWhitelist ) : bool
 {
-@if ( Version::number >= 50000 )
 	when [orig_h, w] ( local n1 = lookup_addr(orig_h) )
 	{
 		return (n1 in w$orig_names);
 	}
-@else
-	when ( local n1 = lookup_addr(orig_h) )
-	{
-		return (n1 in w$orig_names);
-	}
-@endif
 	timeout BZAR::whitelist_dns_timeout
 	{
 		return F;
@@ -115,17 +108,10 @@ function whitelist_test_orig_name( orig_h : addr, w : BZAR::EndpointWhitelist ) 
 
 function whitelist_test_resp_name( resp_h : addr, w : BZAR::EndpointWhitelist ) : bool
 {
-@if ( Version::number >= 50000 )
 	when [resp_h, w] ( local n2 = lookup_addr(resp_h) )
 	{
 		return (n2 in w$resp_names);
 	}
-@else
-	when ( local n2 = lookup_addr(resp_h) )
-	{
-		return (n2 in w$resp_names);
-	}
-@endif
 	timeout BZAR::whitelist_dns_timeout
 	{
 		return F;
