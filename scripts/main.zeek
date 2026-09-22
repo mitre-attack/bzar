@@ -81,10 +81,6 @@ export
 		# Specify IP Subnets to ignore
 		orig_subnets : set[subnet] &optional;
 		resp_subnets : set[subnet] &optional;
-
-		# Specify Host Names to ignore
-		orig_names : set[string] &optional;
-		resp_names : set[string] &optional;
 	} &redef;
 }
 #end export
@@ -93,30 +89,6 @@ export
 #
 # Helper Functions
 #
-
-function whitelist_test_orig_name( orig_h : addr, w : BZAR::EndpointWhitelist ) : bool
-{
-	when [orig_h, w] ( local n1 = lookup_addr(orig_h) )
-	{
-		return (n1 in w$orig_names);
-	}
-	timeout BZAR::whitelist_dns_timeout
-	{
-		return F;
-	}
-}
-
-function whitelist_test_resp_name( resp_h : addr, w : BZAR::EndpointWhitelist ) : bool
-{
-	when [resp_h, w] ( local n2 = lookup_addr(resp_h) )
-	{
-		return (n2 in w$resp_names);
-	}
-	timeout BZAR::whitelist_dns_timeout
-	{
-		return F;
-	}
-}
 
 function whitelist_test( orig_h : addr, resp_h : addr, w : BZAR::EndpointWhitelist ) : bool
 {
@@ -141,14 +113,6 @@ function whitelist_test( orig_h : addr, resp_h : addr, w : BZAR::EndpointWhiteli
 	else if ( w?$resp_subnets && (resp_h in w$resp_subnets) )
 	{
 		match = T;
-	}
-	else if ( w?$orig_names )
-	{
-		match = whitelist_test_orig_name(orig_h, w);
-	}
-	else if ( w?$resp_names )
-	{
-		match = whitelist_test_resp_name(resp_h, w);
 	}
 
 	return match;

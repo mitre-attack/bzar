@@ -128,9 +128,6 @@ function smb_t1021_002_log ( c : connection, action : string ) : bool
 		w1$orig_subnets = t1021_002_whitelist_orig_subnets;
 		w1$resp_subnets = t1021_002_whitelist_resp_subnets;
 
-		w1$orig_names   = t1021_002_whitelist_orig_names;
-		w1$resp_names   = t1021_002_whitelist_resp_names;
-
 		# Check whitelist
 		if ( !BZAR::whitelist_test(c$id$orig_h, c$id$resp_h, w1) )
 		{
@@ -159,9 +156,6 @@ function smb_t1021_002_log ( c : connection, action : string ) : bool
 
 		w2$orig_subnets = t1021_002_multiple_attempts_whitelist_orig_subnets;
 		w2$resp_subnets = t1021_002_multiple_attempts_whitelist_resp_subnets;
-
-		w2$orig_names   = t1021_002_multiple_attempts_whitelist_orig_names;
-		w2$resp_names   = t1021_002_multiple_attempts_whitelist_resp_names;
 
 		# Check whitelist
 		if ( !BZAR::whitelist_test(c$id$orig_h, c$id$resp_h, w2) )
@@ -219,9 +213,6 @@ function smb_t1021_002_t1570_log ( c : connection, action : string ) : bool
 		w1$orig_subnets = t1021_002_t1570_whitelist_orig_subnets;
 		w1$resp_subnets = t1021_002_t1570_whitelist_resp_subnets;
 
-		w1$orig_names   = t1021_002_t1570_whitelist_orig_names;
-		w1$resp_names   = t1021_002_t1570_whitelist_resp_names;
-
 		# Check whitelist
 		if ( !BZAR::whitelist_test(c$id$orig_h, c$id$resp_h, w1) )
 		{
@@ -253,9 +244,6 @@ function smb_t1021_002_t1570_log ( c : connection, action : string ) : bool
 
 		w2$orig_subnets = attack_lm_ex_whitelist_orig_subnets;
 		w2$resp_subnets = attack_lm_ex_whitelist_resp_subnets;
-
-		w2$orig_names   = attack_lm_ex_whitelist_orig_names;
-		w2$resp_names   = attack_lm_ex_whitelist_resp_names;
 
 		# Check whitelist
 		if ( !BZAR::whitelist_test(c$id$orig_h, c$id$resp_h, w2) )

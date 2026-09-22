@@ -20,9 +20,6 @@ function file_extract_whitelist_test ( c : connection ) : bool
 	w1$orig_subnets = attack_lm_extracted_file_whitelist_orig_subnets;
 	w1$resp_subnets = attack_lm_extracted_file_whitelist_resp_subnets;
 
-	w1$orig_names   = attack_lm_extracted_file_whitelist_orig_names;
-	w1$resp_names   = attack_lm_extracted_file_whitelist_resp_names;
-
 	# Check whitelist
 	return BZAR::whitelist_test(c$id$orig_h, c$id$resp_h, w1);
 }
